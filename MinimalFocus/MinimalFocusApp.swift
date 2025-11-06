@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct MinimalFocusApp: App {
+    @StateObject private var guidedAccess = GuidedAccessHelper()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if guidedAccess.isEnabled {
+                HomeView()
+            } else {
+                GuidedAccessView(helper: guidedAccess)
+            }
         }
     }
 }
